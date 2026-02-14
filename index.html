@@ -1,0 +1,251 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+background:linear-gradient(135deg,#1a1a2e,#16213e);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+overflow:hidden;
+color:white;
+}
+
+/* قلوب متحركة */
+body::before{
+content:"❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+position:absolute;
+top:-100%;
+left:0;
+width:100%;
+font-size:35px;
+opacity:0.07;
+animation:hearts 25s linear infinite;
+}
+
+@keyframes hearts{
+0%{transform:translateY(0);}
+100%{transform:translateY(200%);}
+}
+
+/* شاشة الباسورد */
+#login{
+position:fixed;
+width:100%;
+height:100%;
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:10;
+}
+
+#login input{
+padding:12px;
+font-size:18px;
+border-radius:10px;
+border:none;
+text-align:center;
+}
+
+#login button{
+margin-top:15px;
+padding:10px 25px;
+border:none;
+border-radius:10px;
+background:#ff2f92;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* عنوان */
+.title{
+position:absolute;
+top:40px;
+font-size:42px;
+font-weight:bold;
+letter-spacing:6px;
+text-shadow:0 0 25px #ff2f92;
+display:none;
+}
+
+/* السلايدر */
+#content{
+display:none;
+width:320px;
+height:450px;
+overflow:hidden;
+border-radius:25px;
+box-shadow:0 20px 50px rgba(0,0,0,0.7);
+position:relative;
+}
+
+.slides{
+display:flex;
+width:1100%;
+height:100%;
+transition:transform 0.6s ease;
+}
+
+.slides img, .final{
+width:320px;
+height:450px;
+object-fit:cover;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+/* شاشة النهاية */
+.final{
+background:linear-gradient(135deg,#ff2f92,#ff6ec7);
+font-size:28px;
+text-align:center;
+font-weight:bold;
+animation:glow 2s infinite alternate;
+}
+
+.final span{
+margin-top:15px;
+font-size:22px;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 10px #fff;}
+to{box-shadow:0 0 25px #fff;}
+}
+
+/* زرار الموسيقى */
+#musicBtn{
+position:absolute;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+padding:8px 18px;
+border:none;
+border-radius:20px;
+background:#ff2f92;
+color:white;
+font-size:13px;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+<h2>Enter Password</h2>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="check()">Enter</button>
+</div>
+
+<div class="title">US ❤️</div>
+
+<div id="content">
+<div class="slides" id="slides">
+
+<img src="1.jpg">
+<img src="2.jpg">
+<img src="3.jpg">
+<img src="4.jpg">
+<img src="5.jpg">
+<img src="6.jpg">
+<img src="7.jpg">
+<img src="8.jpg">
+<img src="9.jpg">
+<img src="10.jpg">
+
+<div class="final">
+Forever Together ❤️
+<span>Tarek ❤️ Rzan</span>
+</div>
+
+</div>
+
+<button id="musicBtn">🎵 Play Music</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let currentIndex = 0;
+const slides = document.getElementById("slides");
+const totalSlides = 11;
+let startX = 0;
+
+document.getElementById("content").addEventListener("touchstart", e=>{
+startX = e.touches[0].clientX;
+});
+
+document.getElementById("content").addEventListener("touchend", e=>{
+let endX = e.changedTouches[0].clientX;
+
+if(startX - endX > 50){
+nextSlide();
+}else if(endX - startX > 50){
+prevSlide();
+}
+});
+
+function nextSlide(){
+if(currentIndex < totalSlides-1){
+currentIndex++;
+updateSlide();
+}
+}
+
+function prevSlide(){
+if(currentIndex > 0){
+currentIndex--;
+updateSlide();
+}
+}
+
+function updateSlide(){
+slides.style.transform = "translateX(-"+(currentIndex*320)+"px)";
+}
+
+function check(){
+if(document.getElementById("pass").value === "warda"){
+document.getElementById("login").style.display="none";
+document.getElementById("content").style.display="block";
+document.querySelector(".title").style.display="block";
+document.getElementById("musicBtn").style.display="block";
+}else{
+alert("Wrong password ❌");
+}
+}
+
+/* تشغيل الموسيقى */
+document.getElementById("musicBtn").addEventListener("click", function(){
+
+let music = document.getElementById("music");
+
+music.play().then(()=>{
+this.innerText = "🎶 Playing...";
+}).catch(function(error){
+alert("music .mp3");
+console.log(error);
+});
+
+});
+
+</script>
+
+</body>
+</html>
